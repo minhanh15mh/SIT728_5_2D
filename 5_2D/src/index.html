@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Enhanced Todo List</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+      .task-item {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        padding: 15px;
+        background: #fff;
+        transition: all 0.3s ease;
+      }
+      .task-item:hover {
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+      .task-completed {
+        opacity: 0.6;
+        text-decoration: line-through;
+      }
+      .priority-high {
+        border-left: 5px solid #dc3545;
+      }
+      .priority-medium {
+        border-left: 5px solid #ffc107;
+      }
+      .priority-low {
+        border-left: 5px solid #28a745;
+      }
+      .overdue {
+        background-color: #fff5f5;
+        border-color: #fed7d7;
+      }
+      .filter-section {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+      }
+      .due-date {
+        font-size: 0.9em;
+        color: #666;
+      }
+      .priority-badge {
+        font-size: 0.8em;
+        padding: 3px 8px;
+        border-radius: 12px;
+      }
+      .loading {
+        display: none;
+      }
+      .hidden {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <main role="main" class="col-lg-12 ml-auto mr-auto" style="max-width: 1024px;">
+          <div class="content mr-auto ml-auto">
+            <h1 class="text-center mt-4 mb-4">Enhanced Todo List DApp</h1>
+            
+            <!-- Account Info -->
+            <div class="alert alert-info text-center">
+              <strong>Your account:</strong> <span id="account">Loading...</span>
+            </div>
+
+            <!-- Add Task Form -->
+            <div class="card mb-4">
+              <div class="card-header">
+                <h5>Add New Task</h5>
+              </div>
+              <div class="card-body">
+                <form id="taskForm">
+                  <div class="form-group">
+                    <label for="content">Task Description</label>
+                    <input id="content" type="text" class="form-control" placeholder="Enter task description..." required>
+                  </div>
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label for="dueDate">Due Date</label>
+                        <input id="dueDate" type="datetime-local" class="form-control" required>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label for="priority">Priority</label>
+                        <select id="priority" class="form-control" required>
+                          <option value="0">Low</option>
+                          <option value="1" selected>Medium</option>
+                          <option value="2">High</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary" id="addTaskBtn">Add Task</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Filter Section -->
+            <div class="filter-section">
+              <h5>Filters</h5>
+              <div class="row">
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label for="statusFilter">Status</label>
+                    <select id="statusFilter" class="form-control">
+                      <option value="all">All Tasks</option>
+                      <option value="pending">Pending</option>
+                      <option value="completed">Completed</option>
+                      <option value="overdue">Overdue</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label for="priorityFilter">Priority</label>
+                    <select id="priorityFilter" class="form-control">
+                      <option value="all">All Priorities</option>
+                      <option value="2">High</option>
+                      <option value="1">Medium</option>
+                      <option value="0">Low</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label for="sortBy">Sort By</label>
+                    <select id="sortBy" class="form-control">
+                      <option value="created">Created Date</option>
+                      <option value="dueDate">Due Date</option>
+                      <option value="priority">Priority</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <button class="btn btn-secondary mt-4" id="resetFiltersBtn">Reset Filters</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Loading indicator -->
+            <div id="loading" class="text-center loading">
+              <div class="spinner-border" role="status">
+                <span class="sr-only">Loading...</span>
+              </div>
+              <p>Loading tasks...</p>
+            </div>
+
+            <!-- Task List -->
+            <div id="taskList"></div>
+
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="https://unpkg.com/web3@1.7.4/dist/web3.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
